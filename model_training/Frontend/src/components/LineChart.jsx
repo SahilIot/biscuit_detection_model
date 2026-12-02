@@ -20,10 +20,10 @@ export default function LineChart({ data, labels, height = 180, color = "#f5a524
           </g>
         );
       })}
-      <polygon points={area} fill={color} opacity="0.12" />
-      <polyline points={line} fill="none" stroke={color} strokeWidth="2.5" />
+      <polygon points={area} style={{ fill: color }} opacity="0.12" />
+      <polyline points={line} fill="none" style={{ stroke: color }} strokeWidth="2.5" />
       {pts.map((p, i) => (
-        <circle key={i} cx={p[0]} cy={p[1]} r="3.5" fill={color} />
+        <circle key={i} cx={p[0]} cy={p[1]} r="3.5" style={{ fill: color }} />
       ))}
       {labels && pts.map((p, i) => (
         <text key={i} x={p[0]} y={H - 8} textAnchor="middle" className="chart-text">{labels[i]}</text>

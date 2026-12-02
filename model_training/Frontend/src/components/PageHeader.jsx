@@ -1,3 +1,5 @@
+import ThemeToggle from "./ThemeToggle.jsx";
+
 export default function PageHeader({ title, subtitle, children }) {
   return (
     <div className="page-header">
@@ -5,7 +7,10 @@ export default function PageHeader({ title, subtitle, children }) {
         <h1>{title}</h1>
         {subtitle && <p className="muted">{subtitle}</p>}
       </div>
-      <div className="page-actions">{children}</div>
+      <div className="page-actions">
+        <ThemeToggle />
+        {children}
+      </div>
     </div>
   );
 }

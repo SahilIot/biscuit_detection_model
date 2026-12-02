@@ -1,3 +1,4 @@
+
 import { Routes, Route, Navigate } from "react-router-dom";
 import Sidebar from "./components/Sidebar.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
@@ -12,7 +13,9 @@ export default function App() {
   return (
     <div className="app-shell">
       <Sidebar />
+
       <main className="main">
+
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/live" element={<LiveDetection />} />
