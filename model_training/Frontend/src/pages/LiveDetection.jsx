@@ -38,7 +38,6 @@ export default function LiveDetection() {
     }, 700);
     return () => clearInterval(timer.current);
   }, [status.running]);
-
   async function start() {
     setBusy(true);
     setMessage(null);
@@ -50,12 +49,10 @@ export default function LiveDetection() {
     }
     setBusy(false);
   }
-
   async function stop() {
     await api.stopDetection();
     setStatus((s) => ({ ...s, running: false, status: "STOPPED" }));
   }
-
   async function checkCamera() {
     setBusy(true);
     setMessage({ tone: "info", text: "Testing Hikvision camera..." });
@@ -67,18 +64,14 @@ export default function LiveDetection() {
     }
     setBusy(false);
   }
-
   const vertical = cfg.direction.includes("TOP") || cfg.direction.includes("BOTTOM");
   const lineStyle = (p) => (vertical ? { top: `${p * 100}%`, left: 0, right: 0, height: 0 } : { left: `${p * 100}%`, top: 0, bottom: 0, width: 0 });
-
   return (
     <>
       <PageHeader title="Live Detection" subtitle="Run detection, tracking and line counting on a video file or the Hikvision camera">
         <Badge tone={status.running ? "good" : "info"}>{status.status}</Badge>
       </PageHeader>
-
       {message && <div className={"alert alert-" + message.tone}>{message.text}</div>}
-
       <div className="live-layout">
         <div>
           <Card title="Video feed">
@@ -102,7 +95,6 @@ export default function LiveDetection() {
             </div>
             {settings.useMock && <p className="muted small">Mock preview. With the real backend this area shows the annotated MJPEG stream.</p>}
           </Card>
-
           <div className="grid-4 mt">
             <StatCard label="Final count" value={status.count} tone="good" />
             <StatCard label="Line 1 crossed" value={status.line1} />
@@ -110,7 +102,6 @@ export default function LiveDetection() {
             <StatCard label="FPS" value={status.fps} hint={`Frame ${status.frame}`} />
           </div>
         </div>
-
         <Card title="Controls">
           <Field label="Input source">
             <select value={cfg.source} onChange={(e) => set("source", e.target.value)} disabled={status.running}>
@@ -118,25 +109,20 @@ export default function LiveDetection() {
               <option value="hikvision">Hikvision CCTV (RTSP)</option>
             </select>
           </Field>
-
           <Field label={`Confidence: ${cfg.confidence.toFixed(2)}`}>
             <input type="range" min="0.1" max="0.95" step="0.05" value={cfg.confidence} onChange={(e) => set("confidence", Number(e.target.value))} disabled={status.running} />
           </Field>
-
           <Field label="Movement direction">
             <select value={cfg.direction} onChange={(e) => set("direction", e.target.value)} disabled={status.running}>
               {DIRECTIONS.map((d) => <option key={d}>{d}</option>)}
             </select>
           </Field>
-
           <Field label={`Line 1 position: ${Math.round(cfg.line1 * 100)}%`}>
             <input type="range" min="0.05" max="0.95" step="0.01" value={cfg.line1} onChange={(e) => set("line1", Number(e.target.value))} disabled={status.running} />
           </Field>
-
           <Field label={`Line 2 position: ${Math.round(cfg.line2 * 100)}%`}>
             <input type="range" min="0.05" max="0.95" step="0.01" value={cfg.line2} onChange={(e) => set("line2", Number(e.target.value))} disabled={status.running} />
           </Field>
-
           <div className="btn-row">
             {!status.running ? (
               <button className="btn btn-primary" onClick={start} disabled={busy}>▶ Start</button>
@@ -145,7 +131,6 @@ export default function LiveDetection() {
             )}
             <button className="btn btn-ghost" onClick={checkCamera} disabled={busy || status.running}>Test camera</button>
           </div>
-
           <div className="divider" />
           <div className="kv"><span>Conveyor</span><Badge tone={status.conveyor === "PRESENT" ? "good" : "warn"}>{status.conveyor}</Badge></div>
           <div className="kv"><span>Unique IDs</span><strong>{status.unique}</strong></div>

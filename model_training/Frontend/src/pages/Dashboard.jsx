@@ -29,17 +29,17 @@ export default function Dashboard() {
       </PageHeader>
 
       <div className="grid-4">
-        <StatCard label="Final count" value={data.finalCount} hint="Biscuits counted at Line 1" tone="good" />
-        <StatCard label="Unique tracker IDs" value={data.uniqueIds} hint="ByteTrack IDs" />
-        <StatCard label="Frames processed" value={data.framesProcessed} />
+        <StatCard icon="box" label="Final count" value={data.finalCount} hint="Biscuits counted at Line 1" tone="good" />
+        <StatCard icon="tag" label="Unique tracker IDs" value={data.uniqueIds} hint="ByteTrack IDs" />
+        <StatCard icon="film" label="Frames processed" value={data.framesProcessed} />
         <StatCard
+          icon="target"
           label="Size pass rate"
           value={data.sizePassRate + "%"}
           tone={data.sizePassRate >= 90 ? "good" : "warn"}
           hint="Within tolerance"
         />
       </div>
-
       <div className="grid-2">
         <Card title="Biscuits counted over time (per 40 frames)">
           <LineChart data={data.history} labels={data.history.map((_, i) => `B${i + 1}`)} />

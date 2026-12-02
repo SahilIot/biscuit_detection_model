@@ -19,7 +19,6 @@ export default function ModelEvaluation() {
   useEffect(() => {
     api.getEvaluation().then(setEv);
   }, []);
-
   function onPick(e) {
     const f = e.target.files[0];
     if (!f) return;
@@ -27,7 +26,6 @@ export default function ModelEvaluation() {
     setResult(null);
     setPreview(URL.createObjectURL(f));
   }
-
   async function run() {
     if (!file) return;
     setBusy(true);
@@ -39,16 +37,13 @@ export default function ModelEvaluation() {
     }
     setBusy(false);
   }
-
   if (!ev) return <Loading />;
-
   const classCols = [
     { key: "name", label: "Class" },
     { key: "precision", label: "Precision", render: (r) => pct(r.precision) },
     { key: "recall", label: "Recall", render: (r) => pct(r.recall) },
     { key: "map50", label: "mAP50", render: (r) => pct(r.map50) },
   ];
-
   return (
     <>
       <PageHeader title="Model Evaluation" subtitle="Validation metrics and a quick photo test" />
@@ -59,12 +54,10 @@ export default function ModelEvaluation() {
         <StatCard label="mAP50" value={pct(ev.metrics.map50)} tone="good" />
         <StatCard label="mAP50-95" value={pct(ev.metrics.map50_95)} />
       </div>
-
       <div className="grid-2 mt">
         <Card title="Per-class results">
           <DataTable columns={classCols} rows={ev.perClass} pageSize={5} />
         </Card>
-
         <Card title="Test a photo">
           <input type="file" accept="image/*" onChange={onPick} />
           <div className="btn-row">

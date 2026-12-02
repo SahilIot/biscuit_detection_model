@@ -1,13 +1,18 @@
 import { NavLink } from "react-router-dom";
+import Icon from "./Icon.jsx";
 
-const links = [
-  { to: "/", label: "Dashboard", icon: "▦" },
-  { to: "/live", label: "Live Detection", icon: "◉" },
-  { to: "/counting", label: "Counting Results", icon: "#" },
-  { to: "/size", label: "Size Measurement", icon: "↔" },
-  { to: "/evaluation", label: "Model Evaluation", icon: "✓" },
-  { to: "/training", label: "Training", icon: "⚙" },
-  { to: "/settings", label: "Settings", icon: "☰" },
+const sections = [
+  { title: "Monitoring", links: [
+    { to: "/", label: "Dashboard", icon: "dashboard" },
+    { to: "/live", label: "Live Detection", icon: "live" },
+    { to: "/counting", label: "Counting Results", icon: "counting" },
+    { to: "/size", label: "Size Measurement", icon: "size" },
+  ]},
+  { title: "Model", links: [
+    { to: "/evaluation", label: "Model Evaluation", icon: "evaluation" },
+    { to: "/training", label: "Training", icon: "training" },
+  ]},
+  { title: "System", links: [{ to: "/settings", label: "Settings", icon: "settings" }] },
 ];
 
 export default function Sidebar() {
@@ -15,22 +20,21 @@ export default function Sidebar() {
     <aside className="sidebar">
       <div className="brand">
         <span className="brand-logo">🍪</span>
-        <div>
-          <strong>Biscuit Detection</strong>
-          <small>Conveyor monitoring</small>
-        </div>
+        <div><strong>Biscuit Detection</strong><small>Conveyor monitoring</small></div>
       </div>
+
       <nav>
-        {links.map((l) => (
-          <NavLink
-            key={l.to}
-            to={l.to}
-            end={l.to === "/"}
-            className={({ isActive }) => "nav-link" + (isActive ? " active" : "")}
-          >
-            <span className="nav-icon">{l.icon}</span>
-            {l.label}
-          </NavLink>
+        {sections.map((sec) => (
+          <div className="nav-section" key={sec.title}>
+            <span className="nav-section-title">{sec.title}</span>
+            {sec.links.map((l) => (
+              <NavLink key={l.to} to={l.to} end={l.to === "/"}
+                className={({ isActive }) => "nav-link" + (isActive ? " active" : "")}>
+                <span className="nav-icon"><Icon name={l.icon} /></span>
+                {l.label}
+              </NavLink>
+            ))}
+          </div>
         ))}
       </nav>
     </aside>
