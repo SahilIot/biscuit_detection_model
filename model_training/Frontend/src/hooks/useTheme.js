@@ -22,7 +22,6 @@ export default function useTheme() {
     try {
       localStorage.setItem(KEY, theme);
     } catch {
-      /* ignore */
     }
   }, [theme]);
 
