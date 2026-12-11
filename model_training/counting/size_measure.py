@@ -9,7 +9,6 @@ import statistics
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import config
 
-from detailing import IDS_OUTPUT
 
 # override MODEL_PATH / VIDEO_PATH in your .env
 MODEL_PATH = config.MODEL_PATH
@@ -47,6 +46,7 @@ OUTPUT_DIR=str(config.DIAGNOSTIC_DIR)
 os.makedirs(OUTPUT_DIR,exist_ok=True)
 
 VIDEO_OUTPUT=os.path.join(OUTPUT_DIR,"horizontal_size_test_output.mp4")
+IDS_OUTPUT=os.path.join(OUTPUT_DIR,"counted_ids.txt")
 CSV_OUTPUT=os.path.join(OUTPUT_DIR,"horizontal_size_test_log.csv")
 SUMMARY_OUTPUT=os.path.join(OUTPUT_DIR,"horizontal_size_summary.txt")
 IDS=os.path.join(OUTPUT_DIR,"horizontal_size_counted_ids.txt")

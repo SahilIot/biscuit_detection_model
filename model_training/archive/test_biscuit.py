@@ -1,5 +1,8 @@
+import sys # locate the shared config module
+from pathlib import Path
 from ultralytics import YOLO #Load your model
 import cv2 # use for reading video,drawing lines,text, display video
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from config import MODEL_PATH,VIDEO_PATH # getting things from config file
 
 CONFIDENCE=0.30 # detection confidence

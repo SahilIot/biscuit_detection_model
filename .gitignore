@@ -88,3 +88,35 @@ model_training/outputs/*
 *.tmp
 .DS_Store
 Thumbs.db
+
+# ---- Added: secrets (keep the template) ----
+.env.*
+
+# ---- Added: Python extras ----
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Added: more model / data formats ----
+*.pth
+*.weights
+*.tflite
+*.torchscript
+*.zip
+*.7z
+*.rar
+*.tar.gz
+model_training/models/*
+!model_training/models/.gitkeep
+
+# ---- Added: Frontend (React / Vite) ----
+model_training/Frontend/node_modules/
+model_training/Frontend/dist/
+model_training/Frontend/.vite/
+npm-debug.log*
+
+# ---- Added: ultralytics caches ----
+*.cache

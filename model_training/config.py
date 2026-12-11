@@ -22,7 +22,7 @@ RAW_FRAMES_DIR = DATA_DIR / "raw_frames"
 EMPTY_FRAMES_DIR = DATA_DIR / "empty_frames"
 
 MODELS_DIR = PROJECT_ROOT / "models"
-DATASET_DIR = PROJECT_ROOT / "biscuit_dataset"
+DATASET_DIR = DATA_DIR / "biscuit_dataset"
 DATASET_YAML = DATASET_DIR / "data.yaml"
 
 OUTPUTS_DIR = PROJECT_ROOT / "outputs"
