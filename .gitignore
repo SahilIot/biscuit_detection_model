@@ -92,11 +92,6 @@ Thumbs.db
 # ---- Added: secrets (keep the template) ----
 .env.*
 
-# ---- Added: Python extras ----
-.ipynb_checkpoints/
-*.egg-info/
-build/
-dist/
 .mypy_cache/
 .ruff_cache/
 

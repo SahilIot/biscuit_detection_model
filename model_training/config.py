@@ -31,22 +31,16 @@ RUNS_DIR = PROJECT_ROOT / "runs" / "detect"
 
 for _folder in (RAW_VIDEOS_DIR,RAW_FRAMES_DIR,EMPTY_FRAMES_DIR, MODELS_DIR,DIAGNOSTIC_DIR,):
     _folder.mkdir(parents=True, exist_ok=True)
-# MODEL WEIGHTS
-# Whatever YOLO weights you personally want scripts to use by
-# default. Override per-machine in .env, e.g.:
-#   MODEL_PATH=C:\Users\you\runs\detect\biscuit_v3\weights\best.pt
+
 MODEL_PATH = _env_path("MODEL_PATH", "models/best.pt")
 
-# Base/pretrained weights used to START training from scratch
-# (see training/train_model.py).
+
 BASE_MODEL_PATH = _env_path("BASE_MODEL_PATH", "yolo26n.pt")
 
-# VIDEO INPUT
-# Default local test video. Override in .env per machine, e.g.:
-#   VIDEO_PATH=C:\Users\you\Videos\testing_video.mp4
+
 VIDEO_PATH = _env_path("VIDEO_PATH", "data/videos/v1.mp4")
 
-# HIK-VISION CAMERA (secrets -- keep these ONLY in your local .env)
+
 CAMERA_IP = os.getenv("CAMERA_IP", "YOUR_IP")
 CAMERA_USERNAME = os.getenv("CAMERA_USERNAME", "admin")
 CAMERA_PASSWORD = os.getenv("CAMERA_PASSWORD", "YOUR_PASSWORD")
