@@ -1,5 +1,8 @@
-ultralytics
-opencv-python
-numpy
-python-dotenv
-pytest
+# Core (ultralytics also installs torch, torchvision, pyyaml, scipy, pillow, matplotlib)
+ultralytics>=8.3.0
+opencv-python>=4.8.0
+numpy>=1.24
+python-dotenv>=1.0.0
+
+# Testing (used by CI: pytest tests)
+pytest>=7.4
